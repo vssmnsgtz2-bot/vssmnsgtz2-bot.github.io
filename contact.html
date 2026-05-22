@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — CleaFAT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="product-style.css" />
+  <style>
+    /* ─── Hero ─── */
+    .contact-hero {
+      padding: 120px 5% 80px;
+      background: var(--cream);
+    }
+    .contact-hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .contact-hero-copy .section-label { margin-bottom: 16px; }
+    .contact-hero-copy h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 900; color: var(--navy);
+      letter-spacing: -0.04em; line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .contact-hero-copy p {
+      font-size: 1rem; color: var(--text-soft);
+      line-height: 1.75; max-width: 440px;
+    }
+    .contact-hero-img {
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .contact-hero-img img { width: 100%; height: 380px; object-fit: cover; }
+
+    /* ─── Contact Grid ─── */
+    .contact-main { background: #fff; padding: 96px 5%; }
+    .contact-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 72px; align-items: start;
+    }
+
+    /* ─── Info Panel ─── */
+    .contact-info-panel { }
+    .contact-info-panel h2 {
+      font-size: 1.6rem; font-weight: 900; color: var(--navy);
+      letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .contact-info-panel > p {
+      font-size: .9rem; color: var(--text-soft);
+      line-height: 1.7; margin-bottom: 40px;
+    }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 28px; padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(13,122,110,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .contact-item-body h4 {
+      font-size: .85rem; font-weight: 800; color: var(--navy);
+      letter-spacing: .05em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .contact-item-body p, .contact-item-body a {
+      font-size: .9rem; color: var(--text-soft); line-height: 1.6;
+    }
+    .contact-item-body a:hover { color: var(--teal); }
+
+    /* ─── Form ─── */
+    .contact-form-panel { }
+    .contact-form-panel h2 {
+      font-size: 1.6rem; font-weight: 900; color: var(--navy);
+      letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .contact-form-panel > p {
+      font-size: .9rem; color: var(--text-soft);
+      line-height: 1.7; margin-bottom: 32px;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: .8rem; font-weight: 700;
+      color: var(--navy); letter-spacing: .04em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif; font-size: .9rem;
+      color: var(--navy); background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+      box-sizing: border-box;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13,122,110,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center;
+      padding-right: 40px;
+    }
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: var(--teal); color: #fff;
+      border: none; border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .form-submit:hover { background: var(--teal-light); transform: translateY(-1px); }
+    .form-note {
+      font-size: .78rem; color: var(--text-soft);
+      text-align: center; margin-top: 12px; line-height: 1.6;
+    }
+
+    /* ─── Channels ─── */
+    .channels-section { background: var(--cream); padding: 80px 5%; }
+    .channels-grid {
+      max-width: 1200px; margin: 48px auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .channel-card {
+      background: #fff; border-radius: var(--radius-lg);
+      padding: 36px 28px; text-align: center;
+      border: 1.5px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .channel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .channel-icon { font-size: 2rem; margin-bottom: 16px; }
+    .channel-card h3 {
+      font-size: 1rem; font-weight: 800; color: var(--navy);
+      margin-bottom: 8px; letter-spacing: -0.01em;
+    }
+    .channel-card p {
+      font-size: .85rem; color: var(--text-soft); line-height: 1.65;
+    }
+    .channel-link {
+      display: inline-block; margin-top: 16px;
+      font-size: .85rem; font-weight: 700; color: var(--teal);
+    }
+    .channel-link:hover { text-decoration: underline; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .contact-hero-inner { grid-template-columns: 1fr; }
+      .contact-hero-img { height: 240px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Clea<span>FAT</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="science.html">Science</a></li>
+      <li><a href="contact.html" style="color: var(--teal); font-weight:700;">Contact</a></li>
+      <li class="nav-divider"></li>
+      <li><a href="#" class="nav-cta">Order Inquiry</a></li>
+      <li><a href="#" class="nav-cta">Anti-counterfeiting</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <div class="contact-hero-inner">
+      <div class="contact-hero-copy">
+        <div class="section-label">Get in Touch</div>
+        <h1>We're Here<br/>to Help</h1>
+        <p>Whether you have questions about our products, want to explore a partnership, or need guidance on which solution is right for you — our team is ready to assist.</p>
+      </div>
+      <div class="contact-hero-img">
+        <img src="images/contact_hero.jpg" alt="CleaFAT Hong Kong office" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Contact Section -->
+  <section class="contact-main">
+    <div class="contact-grid">
+
+      <!-- Info Panel -->
+      <div class="contact-info-panel">
+        <h2>Contact Information</h2>
+        <p>Reach us through any of the channels below. We aim to respond to all enquiries within one business day.</p>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-body">
+            <h4>Address</h4>
+            <p>Hong Kong SAR<br/>China</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-body">
+            <h4>Email</h4>
+            <a href="mailto:info@cleafat.hk">info@cleafat.hk</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div class="contact-item-body">
+            <h4>Website</h4>
+            <a href="https://cleafat.hk" target="_blank">cleafat.hk</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-body">
+            <h4>Business Hours</h4>
+            <p>Monday – Friday<br/>9:00 am – 6:00 pm (HKT)</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">🛡️</div>
+          <div class="contact-item-body">
+            <h4>Anti-counterfeiting Verification</h4>
+            <p>To verify the authenticity of your product, please use the Anti-counterfeiting tool in the navigation above.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-panel">
+        <h2>Send Us a Message</h2>
+        <p>Fill in the form below and a member of our team will get back to you as soon as possible.</p>
+
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="e.g. John" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="e.g. Chan" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label>Phone (Optional)</label>
+            <input type="tel" placeholder="+852 XXXX XXXX" />
+          </div>
+
+          <div class="form-group">
+            <label>Enquiry Type</label>
+            <select>
+              <option value="" disabled selected>Select a category</option>
+              <option>Product Information</option>
+              <option>Order Inquiry</option>
+              <option>Partnership / Distribution</option>
+              <option>Healthcare Professional Enquiry</option>
+              <option>Anti-counterfeiting</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Please describe your enquiry in detail…"></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">
+            Send Message
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-note">By submitting this form, you agree to our Privacy Policy. Your information will only be used to respond to your enquiry.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Channels -->
+  <section class="channels-section">
+    <div style="max-width:1200px; margin: 0 auto; text-align:center;">
+      <div class="section-label" style="display:inline-block; margin-bottom:12px;">Other Ways to Reach Us</div>
+      <h2 class="section-title">Connect With Us</h2>
+    </div>
+    <div class="channels-grid">
+      <div class="channel-card">
+        <div class="channel-icon">💬</div>
+        <h3>WhatsApp</h3>
+        <p>For quick questions and order enquiries, reach us directly on WhatsApp during business hours.</p>
+        <a href="#" class="channel-link">Open WhatsApp →</a>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">📋</div>
+        <h3>Order Inquiry</h3>
+        <p>Ready to place an order or need a quote? Use our dedicated Order Inquiry form for the fastest response.</p>
+        <a href="#" class="channel-link">Go to Order Inquiry →</a>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">🏥</div>
+        <h3>Healthcare Professionals</h3>
+        <p>Are you a doctor, clinic, or distributor? We offer dedicated support and partnership programmes for healthcare institutions.</p>
+        <a href="mailto:info@cleafat.hk" class="channel-link">Email Our B2B Team →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">Clea<span>FAT</span></div>
+    <p>© 2026 CleaFAT. All rights reserved.</p>
+    <p>Hong Kong · <a href="https://cleafat.hk">cleafat.hk</a></p>
+  </footer>
+
+</body>
+</html>

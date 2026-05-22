@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Science — CleaFAT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="product-style.css" />
+  <style>
+    /* ─── Hero ─── */
+    .sci-hero {
+      position: relative; min-height: 520px;
+      display: flex; align-items: center;
+      overflow: hidden; background: var(--navy);
+    }
+    .sci-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('images/science_hero.jpg');
+      background-size: cover; background-position: center;
+      opacity: .35;
+    }
+    .sci-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 5% 80px;
+      text-align: center;
+    }
+    .sci-hero-inner .section-label { margin-bottom: 20px; color: #4ECDC4; }
+    .sci-hero-inner h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900; color: #fff;
+      letter-spacing: -0.04em; line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .sci-hero-inner p {
+      font-size: 1.05rem; color: rgba(255,255,255,.7);
+      line-height: 1.75; max-width: 560px; margin: 0 auto;
+    }
+
+    /* ─── Intro ─── */
+    .sci-intro { background: #fff; padding: 96px 5%; }
+    .sci-intro-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .sci-intro-copy .section-label { margin-bottom: 16px; }
+    .sci-intro-copy h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 900; color: var(--navy);
+      letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;
+    }
+    .sci-intro-copy p {
+      font-size: .97rem; color: var(--text-soft);
+      line-height: 1.8; margin-bottom: 16px;
+    }
+    .sci-intro-visual {
+      background: var(--navy); border-radius: var(--radius-lg);
+      padding: 40px; position: relative; overflow: hidden;
+    }
+    .sci-intro-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(78,205,196,.15) 0%, transparent 60%);
+    }
+    .hormone-diagram {
+      position: relative; z-index: 1;
+    }
+    .hormone-row {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .hormone-row:last-child { margin-bottom: 0; }
+    .hormone-badge {
+      flex-shrink: 0; width: 72px; height: 72px;
+      border-radius: 50%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-weight: 900; font-size: .75rem; text-align: center;
+      line-height: 1.2;
+    }
+    .badge-glp { background: rgba(78,205,196,.2); border: 2px solid #4ECDC4; color: #4ECDC4; }
+    .badge-gip { background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.3); color: #fff; }
+    .badge-dual { background: linear-gradient(135deg, rgba(78,205,196,.25), rgba(255,255,255,.1)); border: 2px solid #4ECDC4; color: #4ECDC4; }
+    .hormone-info h4 {
+      font-size: .95rem; font-weight: 800; color: #fff;
+      margin-bottom: 4px; letter-spacing: -0.01em;
+    }
+    .hormone-info p {
+      font-size: .8rem; color: rgba(255,255,255,.55);
+      line-height: 1.5; margin: 0;
+    }
+    .hormone-divider {
+      height: 1px; background: rgba(255,255,255,.08);
+      margin: 8px 0 8px 88px;
+    }
+
+    /* ─── Mechanism Cards ─── */
+    .mech-section { background: var(--cream); padding: 96px 5%; }
+    .mech-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 56px;
+    }
+    .mech-card {
+      background: #fff; border-radius: var(--radius-lg);
+      padding: 40px 32px; border: 1.5px solid var(--border);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .mech-card:hover {
+      transform: translateY(-4px); box-shadow: var(--shadow-md);
+      border-color: rgba(13,122,110,.2);
+    }
+    .mech-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(13,122,110,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .mech-card h3 {
+      font-size: 1.1rem; font-weight: 800; color: var(--navy);
+      margin-bottom: 12px; letter-spacing: -0.02em;
+    }
+    .mech-card p {
+      font-size: .875rem; color: var(--text-soft); line-height: 1.75;
+    }
+
+    /* ─── Pathway ─── */
+    .pathway-section { background: var(--navy); padding: 96px 5%; }
+    .pathway-section .section-label { color: #4ECDC4; }
+    .pathway-section .section-title { color: #fff; }
+    .pathway-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; margin-top: 56px; position: relative;
+    }
+    .pathway-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 12.5%; right: 12.5%;
+      height: 2px; background: rgba(78,205,196,.3);
+      z-index: 0;
+    }
+    .pathway-step {
+      text-align: center; padding: 0 16px; position: relative; z-index: 1;
+    }
+    .pathway-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(78,205,196,.12); border: 2px solid rgba(78,205,196,.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin: 0 auto 20px;
+    }
+    .pathway-step h4 {
+      font-size: .95rem; font-weight: 800; color: #fff;
+      margin-bottom: 10px; letter-spacing: -0.01em;
+    }
+    .pathway-step p {
+      font-size: .8rem; color: rgba(255,255,255,.5); line-height: 1.65;
+    }
+
+    /* ─── Delivery Comparison ─── */
+    .delivery-section { background: #fff; padding: 96px 5%; }
+    .delivery-table-wrap {
+      margin-top: 56px; overflow-x: auto;
+    }
+    .delivery-table {
+      width: 100%; border-collapse: collapse;
+      font-size: .875rem;
+    }
+    .delivery-table th {
+      background: var(--navy); color: #fff;
+      padding: 16px 24px; text-align: left;
+      font-weight: 700; font-size: .8rem;
+      letter-spacing: .05em; text-transform: uppercase;
+    }
+    .delivery-table th:first-child { border-radius: 12px 0 0 0; }
+    .delivery-table th:last-child { border-radius: 0 12px 0 0; }
+    .delivery-table td {
+      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      color: var(--text-soft); vertical-align: top; line-height: 1.6;
+    }
+    .delivery-table tr:last-child td { border-bottom: none; }
+    .delivery-table tr:nth-child(even) td { background: var(--cream); }
+    .delivery-table td:first-child { font-weight: 700; color: var(--navy); }
+    .tag-pill {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: .75rem; font-weight: 700;
+    }
+    .tag-oral { background: rgba(13,122,110,.1); color: var(--teal); }
+    .tag-patch { background: rgba(59,130,246,.1); color: #3B82F6; }
+    .tag-inject { background: rgba(168,85,247,.1); color: #A855F7; }
+
+    /* ─── Safety note ─── */
+    .sci-safety {
+      background: var(--cream); padding: 64px 5%;
+    }
+    .sci-safety-inner {
+      max-width: 760px; margin: 0 auto; text-align: center;
+    }
+    .sci-safety-inner p {
+      font-size: .875rem; color: var(--text-soft); line-height: 1.8;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .sci-intro-inner { grid-template-columns: 1fr; }
+      .mech-grid { grid-template-columns: 1fr; }
+      .pathway-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .pathway-grid::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Clea<span>FAT</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="science.html" style="color: var(--teal); font-weight:700;">Science</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-divider"></li>
+      <li><a href="#" class="nav-cta">Order Inquiry</a></li>
+      <li><a href="#" class="nav-cta">Anti-counterfeiting</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="sci-hero">
+    <div class="sci-hero-bg"></div>
+    <div class="sci-hero-inner">
+      <div class="section-label">The Science</div>
+      <h1>Understanding How<br/>GLP-1 Therapy Works</h1>
+      <p>CleaFAT's products are built on decades of peer-reviewed research into incretin hormones and metabolic regulation. Here's what the science says.</p>
+    </div>
+  </section>
+
+  <!-- Intro: What is GLP-1 -->
+  <section class="sci-intro">
+    <div class="sci-intro-inner">
+      <div class="sci-intro-copy">
+        <div class="section-label">The Basics</div>
+        <h2>What Are Incretin<br/>Hormones?</h2>
+        <p>Incretin hormones are naturally occurring peptides released by the gut in response to food intake. They play a central role in regulating blood sugar, appetite, and energy balance.</p>
+        <p><strong>GLP-1 (Glucagon-Like Peptide-1)</strong> is the most studied incretin hormone. It signals the pancreas to release insulin, suppresses glucagon secretion, slows gastric emptying, and — critically — acts on the brain's satiety centres to reduce appetite.</p>
+        <p><strong>GIP (Glucose-Dependent Insulinotropic Polypeptide)</strong> is a second incretin hormone that enhances insulin sensitivity and plays a role in fat metabolism. When activated alongside GLP-1, the combined effect on weight management is significantly amplified.</p>
+        <p>CleaFAT's products are designed to harness these natural pathways — either through GLP-1 receptor agonism alone (semaglutide) or dual GIP/GLP-1 receptor agonism (tirzepatide).</p>
+      </div>
+      <div class="sci-intro-visual">
+        <div class="hormone-diagram">
+          <div class="hormone-row">
+            <div class="hormone-badge badge-glp">GLP-1</div>
+            <div class="hormone-info">
+              <h4>GLP-1 Receptor Agonism</h4>
+              <p>Stimulates insulin release, suppresses glucagon, slows gastric emptying, signals satiety to the brain.</p>
+            </div>
+          </div>
+          <div class="hormone-divider"></div>
+          <div class="hormone-row">
+            <div class="hormone-badge badge-gip">GIP</div>
+            <div class="hormone-info">
+              <h4>GIP Receptor Agonism</h4>
+              <p>Enhances insulin sensitivity, improves fat metabolism, synergises with GLP-1 for amplified effect.</p>
+            </div>
+          </div>
+          <div class="hormone-divider"></div>
+          <div class="hormone-row">
+            <div class="hormone-badge badge-dual">GIP<br/>+<br/>GLP-1</div>
+            <div class="hormone-info">
+              <h4>Dual-Receptor Agonism</h4>
+              <p>Tirzepatide activates both receptors simultaneously — the world's first dual GIP/GLP-1 agonist, delivering more comprehensive metabolic intervention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mechanism Cards -->
+  <section class="mech-section">
+    <div class="container">
+      <div class="section-label">Key Effects</div>
+      <h2 class="section-title">How GLP-1 Therapy<br/>Affects the Body</h2>
+      <div class="mech-grid">
+        <div class="mech-card">
+          <div class="mech-icon">🧠</div>
+          <h3>Appetite Regulation</h3>
+          <p>GLP-1 receptors in the hypothalamus and brainstem receive signals that reduce hunger and increase the feeling of fullness — leading to a natural reduction in caloric intake without the need for willpower alone.</p>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon">🩸</div>
+          <h3>Blood Sugar Control</h3>
+          <p>GLP-1 stimulates glucose-dependent insulin secretion and suppresses glucagon release. This helps stabilise post-meal blood sugar spikes, reducing metabolic stress on the body over time.</p>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon">⏱️</div>
+          <h3>Gastric Emptying</h3>
+          <p>By slowing the rate at which food leaves the stomach, GLP-1 therapy prolongs the sensation of fullness after meals, naturally reducing the frequency and size of food intake.</p>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon">🔥</div>
+          <h3>Fat Metabolism</h3>
+          <p>GIP receptor activation — unique to tirzepatide — improves the body's ability to process and utilise stored fat, contributing to more significant reductions in body fat percentage alongside weight loss.</p>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon">💉</div>
+          <h3>Insulin Sensitivity</h3>
+          <p>Both GLP-1 and GIP pathways contribute to improved insulin sensitivity in peripheral tissues, helping the body respond more effectively to insulin and reducing the risk of metabolic complications.</p>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon">❤️</div>
+          <h3>Cardiovascular Benefits</h3>
+          <p>Emerging research suggests GLP-1 receptor agonists may offer cardiovascular protective effects, including reductions in blood pressure and inflammatory markers associated with metabolic disease.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pathway -->
+  <section class="pathway-section">
+    <div class="container" style="text-align:center;">
+      <div class="section-label">The Pathway</div>
+      <h2 class="section-title" style="color:#fff;">From Molecule to Outcome</h2>
+    </div>
+    <div style="max-width:1100px; margin: 0 auto; padding: 0 5%;">
+      <div class="pathway-grid">
+        <div class="pathway-step">
+          <div class="pathway-num">💊</div>
+          <h4>Administration</h4>
+          <p>The active compound is delivered via oral tablet, transdermal microneedle patch, or subcutaneous injection — depending on the chosen product.</p>
+        </div>
+        <div class="pathway-step">
+          <div class="pathway-num">🔗</div>
+          <h4>Receptor Binding</h4>
+          <p>The molecule binds to GLP-1 (and GIP) receptors on target cells in the pancreas, gut, and brain — mimicking the action of naturally occurring incretin hormones.</p>
+        </div>
+        <div class="pathway-step">
+          <div class="pathway-num">⚡</div>
+          <h4>Metabolic Signal</h4>
+          <p>Receptor activation triggers a cascade of metabolic responses: insulin release, glucagon suppression, satiety signalling, and — for tirzepatide — enhanced fat utilisation.</p>
+        </div>
+        <div class="pathway-step">
+          <div class="pathway-num">📉</div>
+          <h4>Sustained Outcome</h4>
+          <p>With consistent use, users experience reduced appetite, improved blood sugar regulation, and progressive, sustainable weight reduction over weeks and months.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery Comparison -->
+  <section class="delivery-section">
+    <div class="container">
+      <div class="section-label">Delivery Methods</div>
+      <h2 class="section-title">Three Ways to Deliver<br/>the Same Science</h2>
+      <div class="delivery-table-wrap">
+        <table class="delivery-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th><span class="tag-pill tag-oral">CleaFatSemag</span><br/>Oral Tablet</th>
+              <th><span class="tag-pill tag-patch">Tietie Shou</span><br/>Microneedle Patch</th>
+              <th><span class="tag-pill tag-inject">Injection Pen</span><br/>Subcutaneous</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Active Compound</td>
+              <td>Semaglutide 7mg</td>
+              <td>Semaglutide 2.1mg</td>
+              <td>Tirzepatide 5mg/dose</td>
+            </tr>
+            <tr>
+              <td>Receptor Target</td>
+              <td>GLP-1</td>
+              <td>GLP-1</td>
+              <td>GIP + GLP-1 (Dual)</td>
+            </tr>
+            <tr>
+              <td>Administration</td>
+              <td>Oral, once daily</td>
+              <td>Transdermal, once weekly</td>
+              <td>Subcutaneous injection, once weekly</td>
+            </tr>
+            <tr>
+              <td>Pack Size</td>
+              <td>30 or 10 tablets / box</td>
+              <td>5 patches / box</td>
+              <td>1 pen (4 doses / 2.4ml)</td>
+            </tr>
+            <tr>
+              <td>Ideal For</td>
+              <td>Users who prefer oral medication and daily routine</td>
+              <td>Users with needle phobia or GI sensitivity</td>
+              <td>Users requiring stronger metabolic intervention</td>
+            </tr>
+            <tr>
+              <td>Absorption Route</td>
+              <td>Gastrointestinal tract</td>
+              <td>Transdermal (microneedle channels)</td>
+              <td>Subcutaneous tissue → systemic circulation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety Note -->
+  <section class="sci-safety">
+    <div class="sci-safety-inner">
+      <div class="section-label" style="display:inline-block; margin-bottom:16px;">Important Note</div>
+      <p>The information on this page is intended for general educational purposes only. It does not constitute medical advice. CleaFAT products are prescription-class medications and must be used under the guidance of a qualified healthcare professional. Individual results may vary. Please consult your doctor before starting any new medication or weight management programme.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">Clea<span>FAT</span></div>
+    <p>© 2026 CleaFAT. All rights reserved.</p>
+    <p>Hong Kong · <a href="https://cleafat.hk">cleafat.hk</a></p>
+  </footer>
+
+</body>
+</html>
